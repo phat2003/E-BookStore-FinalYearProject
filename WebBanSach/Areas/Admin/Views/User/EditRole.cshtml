@@ -1,0 +1,29 @@
+﻿@model BanSach.Models.ViewModel.RoleManagementVM
+
+<div class="container p-3">
+    <div class="row pt-4">
+        <div class="col-6">
+            <h2 class="text-primary">Authorization</h2>
+        </div>
+    </div>
+    <br />
+
+    <form method="post" action="EditRole">
+        <input type="hidden" asp-for="User.Id" name="userId" />
+
+        <div class="mb-3">
+            <label class="form-label">UserName</label>
+            <input asp-for="User.UserName" class="form-control" readonly />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Choose a new role</label>
+            <select name="newRole" asp-items="@Model.RoleList" class="form-select">
+                <option disabled selected>-- Role selection --</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Update</button>
+        <a asp-action="Index" class="btn btn-secondary">Back to list</a>
+    </form>
+</div>

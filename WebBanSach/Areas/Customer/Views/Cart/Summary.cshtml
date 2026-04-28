@@ -1,0 +1,429 @@
+﻿@model BanSach.Models.ViewModel.ShoppingCartVM
+
+<style>
+    /* Page Layout */
+    .order-summary-wrapper {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        padding: 30px 0;
+        margin-bottom: 30px;
+    }
+
+    /* Main Card */
+    .order-card {
+        background: white;
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        overflow: hidden;
+    }
+
+    /* Header */
+    .order-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .order-header h2 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .order-header i {
+        font-size: 28px;
+    }
+
+    .back-button {
+        background: rgba(255, 255, 255, 0.2);
+        border: 2px solid rgba(255, 255, 255, 0.4);
+        color: white;
+        padding: 8px 16px;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 500;
+    }
+
+    .back-button:hover {
+        background: rgba(255, 255, 255, 0.3);
+        border-color: white;
+        color: white;
+    }
+
+    /* Body */
+    .order-body {
+        padding: 40px;
+    }
+
+    /* Shipping Form Section */
+    .shipping-section {
+        background: white;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+        margin-bottom: 30px;
+    }
+
+    .section-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 24px;
+        padding-bottom: 12px;
+        border-bottom: 3px solid #667eea;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .section-title i {
+        color: #667eea;
+        font-size: 24px;
+    }
+
+    /* Form Inputs */
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 8px;
+        display: block;
+        font-size: 14px;
+    }
+
+    .form-control {
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 12px 16px;
+        font-size: 14px;
+        transition: all 0.3s ease;
+        background: white;
+    }
+
+    .form-control:focus {
+        border-color: #667eea;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+    }
+
+    /* Order Summary Section */
+    .summary-section {
+        background: white;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Order Items List */
+    .order-items-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .order-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px;
+        background: linear-gradient(135deg, #f8f9fa 0%, #f0f1f3 100%);
+        border-radius: 8px;
+        margin-bottom: 12px;
+        transition: all 0.3s ease;
+        border-left: 4px solid #667eea;
+    }
+
+    .order-item:hover {
+        transform: translateX(4px);
+        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1);
+    }
+
+    .item-info {
+        flex: 1;
+    }
+
+    .item-title {
+        font-weight: 600;
+        color: #1a1a1a;
+        margin: 0 0 6px 0;
+        font-size: 15px;
+    }
+
+    .item-quantity {
+        font-size: 13px;
+        color: #666;
+    }
+
+    .item-price {
+        font-weight: 700;
+        color: #ff6b6b;
+        font-size: 16px;
+    }
+
+    /* Total Section */
+    .order-total-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px;
+        background: linear-gradient(135deg, #fff5e6 0%, #ffe8cc 100%);
+        border-radius: 8px;
+        margin-top: 16px;
+        border: 2px solid #ff9500;
+    }
+
+    .total-label {
+        font-size: 14px;
+        color: #666;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-weight: 600;
+    }
+
+    .total-amount {
+        font-size: 28px;
+        font-weight: 800;
+        color: #ff6b6b;
+    }
+
+    /* Footer */
+    .order-footer {
+        background: #f8f9fa;
+        padding: 24px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .arrival-estimate {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 15px;
+        color: #333;
+    }
+
+    .arrival-estimate i {
+        color: #667eea;
+        font-size: 20px;
+    }
+
+    .arrival-dates {
+        font-weight: 600;
+        color: #667eea;
+    }
+
+    /* Order Button */
+    .btn-place-order {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        color: white;
+        padding: 14px 40px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 15px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-width: 180px;
+    }
+
+    .btn-place-order:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-place-order:active {
+        transform: translateY(0);
+    }
+
+    /* Validation Messages */
+    .text-danger {
+        color: #ff6b6b !important;
+        font-size: 13px;
+        margin-top: 4px;
+        display: block;
+    }
+
+    /* Responsive */
+    .media (max-width: 991.98px) {
+        .order-header {
+            flex-direction: column;
+            gap: 16px;
+            text-align: center;
+        }
+
+        .order-header h2 {
+            justify-content: center;
+        }
+
+        .order-body {
+            padding: 20px;
+        }
+
+        .shipping-section,
+        .summary-section {
+            padding: 20px;
+        }
+
+        .order-footer {
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .btn-place-order {
+            width: 100%;
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="order-summary-wrapper">
+    <div class="container">
+        <form method="post">
+            <div class="order-card">
+                <!-- Header -->
+                <div class="order-header">
+                    <h2>
+                        <i class="bi bi-bag-check"></i> Order Summary
+                    </h2>
+                    <a asp-action="Index" class="back-button">
+                        <i class="bi bi-arrow-left"></i> Back to Cart
+                    </a>
+                </div>
+
+                <!-- Body -->
+                <div class="order-body">
+                    <div class="row">
+                        <!-- Shipping Details Section -->
+                        <div class="col-12 col-lg-6">
+                            <div class="shipping-section">
+                                <div class="section-title">
+                                    <i class="bi bi-geo-alt"></i>
+                                    Shipping Details
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="Name">Full Name</label>
+                                    <input asp-for="OrderHeader.Name" class="form-control" placeholder="Enter your full name" />
+                                    <span asp-validation-for="OrderHeader.Name" class="text-danger"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="PhoneNumber">Phone Number</label>
+                                    <input asp-for="OrderHeader.PhoneNumber" class="form-control" placeholder="e.g., +84 123 456 789" />
+                                    <span asp-validation-for="OrderHeader.PhoneNumber" class="text-danger"></span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="StreetAddress">Street Address</label>
+                                    <input asp-for="OrderHeader.StreetAddress" class="form-control" placeholder="House number and street name" />
+                                    <span asp-validation-for="OrderHeader.StreetAddress" class="text-danger"></span>
+                                </div>
+
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label" for="City">City</label>
+                                        <input asp-for="OrderHeader.City" class="form-control" placeholder="City name" />
+                                        <span asp-validation-for="OrderHeader.City" class="text-danger"></span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label" for="State">State</label>
+                                        <input asp-for="OrderHeader.State" class="form-control" placeholder="State/Province" />
+                                        <span asp-validation-for="OrderHeader.State" class="text-danger"></span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label" for="PostalCode">Postal Code</label>
+                                        <input asp-for="OrderHeader.PostalCode" class="form-control" placeholder="ZIP/Postal code" />
+                                        <span asp-validation-for="OrderHeader.PostalCode" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Order Summary Section -->
+                        <div class="col-12 col-lg-6">
+                            <div class="summary-section">
+                                <div class="section-title">
+                                    <i class="bi bi-receipt"></i>
+                                    Order Summary
+                                </div>
+
+                                <ul class="order-items-list">
+                                    @foreach (var item in Model.ListCart)
+                                    {
+                                        <li class="order-item">
+                                            <div class="item-info">
+                                                <p class="item-title">@item.Product.Title</p>
+                                                <p class="item-quantity">
+                                                    <i class="bi bi-bag"></i> Quantity: <strong>@item.Count</strong>
+                                                </p>
+                                            </div>
+                                            <div class="item-price">
+                                                @((item.Price * item.Count).ToString("0.##"))đ
+                                            </div>
+                                        </li>
+                                    }
+                                </ul>
+
+                                <div class="order-total-item">
+                                    <span class="total-label">
+                                        <i class="bi bi-calculator"></i> Total Order
+                                    </span>
+                                    <span class="total-amount">
+                                        @Model.OrderHeader.OrderTotal.ToString("0.##")đ
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="order-footer">
+                    <div class="arrival-estimate">
+                        <i class="bi bi-calendar-event"></i>
+                        <span>
+                            📦 Estimated Delivery: 
+                            <span class="arrival-dates">
+                                @DateTime.Now.ToShortDateString() to @DateTime.Now.AddDays(14).ToShortDateString()
+                            </span>
+                        </span>
+                    </div>
+                    <button type="submit" value="Place Order" class="btn-place-order">
+                        <i class="bi bi-check-circle"></i> Place Order
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
