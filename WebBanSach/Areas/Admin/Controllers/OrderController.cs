@@ -1,11 +1,14 @@
 ﻿using BanSach.DataAccess.Repository.IRepository;
 using BanSach.Models;
 using BanSach.Models.ViewModel;
+using BanSach.Utility;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace WebBanSach.Areas.Admin.Controllers
 {
     [Area("Admin")] // Chỉ định Controller này thuộc khu vực dành cho Admin
+    [Authorize(Roles = "Admin,Employee")]
     public class OrderController : Controller
     {
         private readonly IUnitOfWork _unitOfWork;
