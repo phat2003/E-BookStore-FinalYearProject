@@ -389,7 +389,7 @@
                                                 </p>
                                             </div>
                                             <div class="item-price">
-                                                @((item.Price * item.Count).ToString("0.##"))đ
+                                                @((item.Price * item.Count).ToString("#,##0"))VND
                                             </div>
                                         </li>
                                     }
@@ -400,7 +400,7 @@
                                         <i class="bi bi-calculator"></i> Total Order
                                     </span>
                                     <span class="total-amount">
-                                        @Model.OrderHeader.OrderTotal.ToString("0.##")đ
+                                        @Model.OrderHeader.OrderTotal.ToString("#,##0")VND
                                     </span>
                                 </div>
                             </div>

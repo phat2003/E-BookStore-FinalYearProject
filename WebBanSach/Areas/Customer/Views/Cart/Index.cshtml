@@ -54,7 +54,7 @@
 
                             <div class="col-4 text-md-right pt-4">
 
-                                <h6><strong>@item.Price.ToString("c")<span class="text-muted">x</span> @item.Count </strong></h6>
+                                <h6><strong>@item.Price.ToString("#,##0")VND<span class="text-muted">x</span> @item.Count </strong></h6>
 
                             </div>
 
@@ -109,7 +109,7 @@
 
                                 <span class="text-info"> Total (USD)</span>
 
-                                <strong class="text-info">@Model.OrderHeader.OrderTotal.ToString("c")</strong>
+                                <strong class="text-info">@Model.OrderHeader.OrderTotal.ToString("#,##0")VND</strong>
 
                             </li>
 

@@ -226,7 +226,7 @@
                             <div class="price-section">
                                 <div class="price-label">Retail Price</div>
                                 <div>
-                                    <span class="current-price">@item.ListPrice.ToString("0.##")đ</span>
+                                    <span class="current-price">@item.ListPrice.ToString("#,##0")VND</span>
                                     @* <span class="original-price">@(item.ListPrice * 1.15).ToString("0.##")đ</span> *@
                                 </div>
                             </div>
@@ -234,7 +234,7 @@
                             <!-- Bulk Offer -->
                             <div class="bulk-offer">
                                 <div class="bulk-offer-label">🎁 Bulk 50+ Copies</div>
-                                <div class="bulk-price">@item.Price50.ToString("0.##")đ/book</div>
+                                <div class="bulk-price">@item.Price50.ToString("#,##0")VND/book</div>
                             </div>
                         </div>
 
