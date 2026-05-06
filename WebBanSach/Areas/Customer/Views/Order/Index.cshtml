@@ -1,0 +1,44 @@
+﻿@model IEnumerable<BanSach.Models.ViewModel.OrderVM>
+
+<h2>Your Order History</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Order Date</th>
+            <th>Total Amount</th>
+            <th>Status</th>
+            <th>Product Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.OrderHeader.Id</td>
+                <td>@item.OrderHeader.Name</td>
+                <td>@item.OrderHeader.OrderDate</td>
+                <td>@item.OrderHeader.OrderTotal.ToString("#,##0")VND</td>
+                <td>@item.OrderHeader.OrderStatus</td>
+                @*hiển thị ngang cách nhau mỗi dấu ,*@
+                @* <td>
+            @string.Join(", ", item.OrderDetail.Select(d => d.Product.Title))
+            </td> *@
+                @*hiển thị dọc bằng xuống dòng*@
+                <td>
+                    @Html.Raw(string.Join("<br />", item.OrderDetail.Select(d => d.Product.Title)))
+                </td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.OrderHeader.Id" class="btn btn-primary">
+                        <i class="bi bi-pencil-square"></i> Details
+                    </a>
+                </td>
+
+
+            </tr>
+        }
+    </tbody>
+</table>
