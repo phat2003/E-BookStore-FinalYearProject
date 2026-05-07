@@ -91,12 +91,12 @@ namespace WebBanSach.Areas.Admin.Controllers
             // Nếu có sự thay đổi về Role
             if (!(roleVM.ApplicationUser.Role == oldRole))
             {
-                if (roleVM.ApplicationUser.Role == "Company") // (Bạn có thể dùng SD.Role_User_Comp nếu có file SD)
+                if (roleVM.ApplicationUser.Role == SD.Role_User_Comp) // (Bạn có thể dùng SD.Role_User_Comp nếu có file SD)
                 {
                     // Nếu phân quyền mới là Company, lưu lại CompanyId từ thẻ select
                     applicationUser.CompanyId = roleVM.ApplicationUser.CompanyId;
                 }
-                if (oldRole == "Company")
+                if (oldRole == SD.Role_User_Comp)
                 {
                     // Nếu role cũ là Company mà chuyển sang role khác, hủy bỏ CompanyId
                     applicationUser.CompanyId = null;

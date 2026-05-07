@@ -140,6 +140,8 @@ namespace WebBanSach.Areas.Identity.Pages.Account
             // 1. Kiểm tra xem đã có Admin nào chưa
             var admins = await _userManager.GetUsersInRoleAsync(SD.Role_User_Admin);
             bool adminExists = admins.Any();
+            var employee = await _userManager.GetUsersInRoleAsync(SD.Role_User_Employee);
+            bool employeeExists = employee.Any();
 
             Input = new InputModel()
             {
@@ -151,7 +153,7 @@ namespace WebBanSach.Areas.Identity.Pages.Account
                 //    }),
 
                 // 2. Sử dụng .Where để lọc
-                RoleList = _roleManager.Roles.Where(u => !adminExists || u.Name != SD.Role_User_Admin) // Nếu có admin rồi thì lọc bỏ role Admin
+                RoleList = _roleManager.Roles.Where(u => !adminExists && !employeeExists || u.Name != SD.Role_User_Admin && u.Name != SD.Role_User_Employee) // Nếu có admin rồi thì lọc bỏ role Admin
                 .Select(i => new SelectListItem
                 {
                     Text = i.Name,

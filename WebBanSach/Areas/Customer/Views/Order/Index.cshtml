@@ -1,44 +1,389 @@
 ﻿@model IEnumerable<BanSach.Models.ViewModel.OrderVM>
 
-<h2>Your Order History</h2>
+<style>
+    /* Page Header */
+    .orders-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 40px;
+        border-radius: 12px;
+        margin-bottom: 40px;
+        box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+    }
 
-<table class="table table-bordered">
-    <thead>
-        <tr>
-            <th>Order ID</th>
-            <th>Customer</th>
-            <th>Order Date</th>
-            <th>Total Amount</th>
-            <th>Status</th>
-            <th>Product Name</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>@item.OrderHeader.Id</td>
-                <td>@item.OrderHeader.Name</td>
-                <td>@item.OrderHeader.OrderDate</td>
-                <td>@item.OrderHeader.OrderTotal.ToString("#,##0")VND</td>
-                <td>@item.OrderHeader.OrderStatus</td>
-                @*hiển thị ngang cách nhau mỗi dấu ,*@
-                @* <td>
-            @string.Join(", ", item.OrderDetail.Select(d => d.Product.Title))
-            </td> *@
-                @*hiển thị dọc bằng xuống dòng*@
-                <td>
-                    @Html.Raw(string.Join("<br />", item.OrderDetail.Select(d => d.Product.Title)))
-                </td>
-                <td>
-                    <a asp-action="Details" asp-route-id="@item.OrderHeader.Id" class="btn btn-primary">
-                        <i class="bi bi-pencil-square"></i> Details
-                    </a>
-                </td>
+    .orders-header h2 {
+        font-size: 32px;
+        font-weight: 700;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
 
+    .orders-header p {
+        margin: 12px 0 0 0;
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 15px;
+    }
 
-            </tr>
+    /* Empty State */
+    .empty-state {
+        background: linear-gradient(135deg, #f8f9fa 0%, #f0f1f3 100%);
+        border: 2px dashed #667eea;
+        border-radius: 12px;
+        padding: 60px 40px;
+        text-align: center;
+        margin: 40px 0;
+    }
+
+    .empty-state-icon {
+        font-size: 64px;
+        margin-bottom: 16px;
+    }
+
+    .empty-state-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 8px;
+    }
+
+    .empty-state-text {
+        color: #666;
+        font-size: 15px;
+        margin-bottom: 24px;
+    }
+
+    .empty-state-link {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        text-decoration: none;
+        padding: 12px 28px;
+        border-radius: 8px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+    }
+
+    .empty-state-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        color: white;
+    }
+
+    /* Orders Table */
+    .orders-table-wrapper {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+    }
+
+    .orders-table {
+        margin: 0;
+        border-collapse: collapse;
+    }
+
+    .orders-table thead {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .orders-table thead th {
+        padding: 20px;
+        font-weight: 700;
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border: none;
+        text-align: left;
+    }
+
+    .orders-table tbody tr {
+        border-bottom: 1px solid #f0f0f0;
+        transition: all 0.3s ease;
+    }
+
+    .orders-table tbody tr:hover {
+        background: #f8f9fa;
+    }
+
+    .orders-table tbody tr:last-child {
+        border-bottom: none;
+    }
+
+    .orders-table tbody td {
+        padding: 20px;
+        border: none;
+        font-size: 14px;
+        color: #333;
+    }
+
+    /* Order ID */
+    .order-id {
+        font-weight: 700;
+        color: #667eea;
+        font-size: 15px;
+    }
+
+    /* Customer Name */
+    .customer-name {
+        font-weight: 600;
+        color: #1a1a1a;
+    }
+
+    /* Order Date */
+    .order-date {
+        color: #666;
+        font-size: 13px;
+    }
+
+    /* Total Amount */
+    .total-amount {
+        font-weight: 700;
+        color: #ff6b6b;
+        font-size: 16px;
+    }
+
+    /* Status Badge */
+    .status-badge {
+        display: inline-block;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .status-approved {
+        background: rgba(76, 175, 80, 0.15);
+        color: #4CAF50;
+    }
+
+    .status-processing {
+        background: rgba(255, 152, 0, 0.15);
+        color: #FF9800;
+    }
+
+    .status-shipped {
+        background: rgba(33, 150, 243, 0.15);
+        color: #2196F3;
+    }
+
+    .status-cancelled {
+        background: rgba(244, 67, 54, 0.15);
+        color: #f44336;
+    }
+
+    /* Product Names */
+    .product-names {
+        font-size: 13px;
+        line-height: 1.6;
+        color: #666;
+    }
+
+    .product-names a {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    .product-names a:hover {
+        color: #764ba2;
+        text-decoration: underline;
+    }
+
+    .product-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+    }
+
+    .product-item:last-child {
+        margin-bottom: 0;
+    }
+
+    /* Actions */
+    .actions-cell {
+        display: flex;
+        gap: 8px;
+    }
+
+    .btn-details {
+        background: white;
+        border: 2px solid #667eea;
+        color: #667eea;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 12px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.3s ease;
+    }
+
+    .btn-details:hover {
+        background: #667eea;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(102, 126, 234, 0.3);
+    }
+
+    /* Responsive */
+    .media (max-width: 1024px) {
+        .orders-table thead th {
+            padding: 16px;
+            font-size: 13px;
         }
-    </tbody>
-</table>
+
+        .orders-table tbody td {
+            padding: 16px;
+        }
+    }
+
+    .media (max-width: 768px) {
+        .orders-header {
+            padding: 24px;
+        }
+
+        .orders-header h2 {
+            font-size: 24px;
+        }
+
+        .orders-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .orders-table thead th {
+            padding: 12px;
+            font-size: 12px;
+        }
+
+        .orders-table tbody td {
+            padding: 12px;
+            font-size: 12px;
+        }
+
+        .order-id {
+            font-size: 13px;
+        }
+
+        .total-amount {
+            font-size: 14px;
+        }
+
+        .btn-details {
+            padding: 6px 12px;
+            font-size: 11px;
+        }
+
+        .empty-state {
+            padding: 40px 20px;
+        }
+
+        .empty-state-title {
+            font-size: 18px;
+        }
+
+        .empty-state-text {
+            font-size: 13px;
+        }
+    }
+</style>
+
+<!-- Header -->
+<div class="orders-header">
+    <h2>
+        <i class="bi bi-bag-check"></i>
+        Your Order History
+    </h2>
+    <p>View and track all your book orders</p>
+</div>
+
+<!-- Orders Table or Empty State -->
+@{
+    var orderList = Model.ToList();
+    if (orderList.Count == 0)
+    {
+        <div class="empty-state">
+            <div class="empty-state-icon">📚</div>
+            <div class="empty-state-title">No Orders Yet</div>
+            <p class="empty-state-text">You haven't placed any orders yet. Start exploring our collection and place your first order!</p>
+            <a href="@Url.Action("Index", "Home", new { area = "Customer" })" class="empty-state-link">
+                <i class="bi bi-shop"></i>
+                Continue Shopping
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="orders-table-wrapper">
+            <table class="orders-table w-100">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer Name</th>
+                        <th>Order Date</th>
+                        <th>Total Amount</th>
+                        <th>Status</th>
+                        <th>Products</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in orderList)
+                    {
+                        <tr>
+                            <td>
+                                <span class="order-id">#@item.OrderHeader.Id</span>
+                            </td>
+                            <td>
+                                <span class="customer-name">@item.OrderHeader.Name</span>
+                            </td>
+                            <td>
+                                <span class="order-date">@item.OrderHeader.OrderDate.ToString("dd MMM yyyy")</span>
+                            </td>
+                            <td>
+                                <span class="total-amount">@item.OrderHeader.OrderTotal.ToString("#,##0")đ</span>
+                            </td>
+                            <td>
+                                <span class="status-badge status-@(item.OrderHeader.OrderStatus?.ToLower() ?? "pending")">
+                                    @item.OrderHeader.OrderStatus
+                                </span>
+                            </td>
+                            <td>
+                                <div class="product-names">
+                                    @{
+                                        var products = item.OrderDetail.Select(d => d.Product.Title).ToList();
+                                        foreach (var product in products)
+                                        {
+                                            <div class="product-item">
+                                                <i class="bi bi-book" style="color: #667eea; font-size: 12px;"></i>
+                                                <span>@product</span>
+                                            </div>
+                                        }
+                                    }
+                                </div>
+                            </td>
+                            <td>
+                                <div class="actions-cell">
+                                    <a asp-action="Details" asp-route-id="@item.OrderHeader.Id" class="btn-details">
+                                        <i class="bi bi-eye"></i>
+                                        View
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+}

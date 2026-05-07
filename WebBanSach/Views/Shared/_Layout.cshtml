@@ -145,8 +145,11 @@
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
             color: white !important;
             margin-top: 40px;
-            padding: 30px 0 !important;
+            padding: 40px 0 !important;
             box-shadow: 0 -4px 20px rgba(102, 126, 234, 0.2);
+            min-height: 140px;
+            display: flex;
+            align-items: center;
         }
 
         .footer .container {
@@ -154,25 +157,35 @@
             box-shadow: none;
             padding: 0 !important;
             margin: 0 !important;
+            width: 100%;
         }
 
         .footer-content {
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
             flex-wrap: wrap;
-            gap: 20px;
+            gap: 40px;
+        }
+
+        .footer-content > div {
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .footer-content p {
             color: white !important;
             margin: 0 !important;
             font-weight: 500 !important;
+            white-space: nowrap;
         }
 
         .footer-links {
             display: flex;
             gap: 20px;
+            align-items: center;
+            justify-content: center;
         }
 
         .footer-links a {
@@ -180,6 +193,7 @@
             text-decoration: none !important;
             transition: all 0.3s ease;
             font-weight: 500;
+            white-space: nowrap;
         }
 
         .footer-links a:hover {
@@ -190,6 +204,8 @@
         .social-links {
             display: flex;
             gap: 15px;
+            align-items: center;
+            justify-content: center;
         }
 
         .social-links a {
@@ -239,12 +255,35 @@
                 margin-top: 10px;
             }
 
-            .footer-content {
-                justify-content: center;
-            }
-
             .container {
                 padding: 20px;
+            }
+        }
+
+        .media (max-width: 768px) {
+            .footer {
+                min-height: auto;
+                padding: 30px 0 !important;
+            }
+
+            .footer-content {
+                gap: 20px;
+            }
+
+            .footer-content > div {
+                width: 100%;
+            }
+
+            .footer-links {
+                width: 100%;
+            }
+
+            .social-links {
+                width: 100%;
+            }
+
+            .footer-content p {
+                font-size: 14px;
             }
         }
     </style>
@@ -336,8 +375,8 @@
                     <a href="#">Contact Us</a> *@
                 </div>
                 <div class="social-links">
-                    <a href="#" title="Facebook"><i class="bi bi-facebook"></i></a>
-                    <a href="#" title="Twitter"><i class="bi bi-twitter"></i></a>
+                    <a href="https://www.facebook.com/jinlukep/" title="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="https://x.com/jin_2t" title="Twitter"><i class="bi bi-twitter-x"></i></a>
                     <a href="#" title="Instagram"><i class="bi bi-instagram"></i></a>
                     <a href="#" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
                 </div>
