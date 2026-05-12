@@ -1,0 +1,438 @@
+﻿@model IEnumerable<BanSach.Models.OrderHeader>
+
+<style>
+    /* Debt Details Page */
+    .debt-details-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 40px;
+        border-radius: 12px;
+        margin-bottom: 40px;
+        box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+    }
+
+        .debt-details-header h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .debt-details-header p {
+            margin: 12px 0 0 0;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 15px;
+        }
+
+    /* Back Button */
+    .btn-back {
+        background: rgba(255, 255, 255, 0.2);
+        border: 2px solid rgba(255, 255, 255, 0.4);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 6px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+        margin-bottom: 20px;
+    }
+
+        .btn-back:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: white;
+            color: white;
+            transform: translateX(-4px);
+        }
+
+    /* Company Info Card */
+    .company-info-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        padding: 30px;
+        margin-bottom: 40px;
+    }
+
+        .company-info-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+    .company-info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 24px;
+    }
+
+    .info-item {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .info-label {
+        font-size: 12px;
+        font-weight: 700;
+        color: #7f8c8d;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+    }
+
+    .info-value {
+        font-size: 16px;
+        font-weight: 600;
+        color: #2c3e50;
+    }
+
+        .info-value.amount {
+            color: #667eea;
+            font-size: 20px;
+        }
+
+    /* Orders Table */
+    .orders-table-wrapper {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        margin-bottom: 40px;
+    }
+
+    .orders-table-header {
+        background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+        padding: 24px;
+        border-bottom: 2px solid #e0e6ed;
+    }
+
+        .orders-table-header h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 0;
+        }
+
+    .orders-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .orders-table thead {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+            border-bottom: 2px solid #e0e6ed;
+        }
+
+            .orders-table thead th {
+                padding: 18px;
+                text-align: left;
+                font-weight: 700;
+                color: #2c3e50;
+                font-size: 14px;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+
+        .orders-table tbody tr {
+            border-bottom: 1px solid #e0e6ed;
+            transition: all 0.3s ease;
+        }
+
+            .orders-table tbody tr:hover {
+                background: #f8f9fa;
+            }
+
+        .orders-table tbody td {
+            padding: 16px 18px;
+            color: #2c3e50;
+            font-size: 14px;
+        }
+
+    /* Order ID */
+    .order-id {
+        font-weight: 600;
+        color: #667eea;
+    }
+
+    /* Order Date */
+    .order-date {
+        color: #7f8c8d;
+        font-size: 13px;
+    }
+
+    /* Total Amount */
+    .order-total {
+        font-weight: 700;
+        color: #764ba2;
+        font-size: 15px;
+    }
+
+    /* Payment Status Badge */
+    .payment-badge {
+        display: inline-block;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: capitalize;
+        transition: all 0.3s ease;
+    }
+
+    .status-paid {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+
+    .status-pending {
+        background: #fff3cd;
+        color: #856404;
+        border: 1px solid #ffeaa7;
+    }
+
+    .status-unpaid {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+
+    /* Action Button */
+    .btn-order-details {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+        .btn-order-details:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.3);
+            color: white;
+            text-decoration: none;
+        }
+
+    /* Total Summary */
+    .total-summary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 24px;
+        border-radius: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 24px;
+    }
+
+    .total-summary-label {
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .total-summary-value {
+        font-size: 28px;
+        font-weight: 700;
+    }
+
+    /* Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+    .empty-state-icon {
+        font-size: 64px;
+        margin-bottom: 20px;
+    }
+
+    .empty-state-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 12px;
+    }
+
+    .empty-state-text {
+        color: #7f8c8d;
+        font-size: 15px;
+    }
+
+    /* Responsive */
+    .media (max-width: 768px) {
+        .debt-details-header {
+            padding: 24px;
+        }
+
+            .debt-details-header h2 {
+                font-size: 24px;
+            }
+
+        .company-info-grid {
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .orders-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .orders-table thead th,
+        .orders-table tbody td {
+            padding: 12px;
+            font-size: 12px;
+        }
+
+        .total-summary {
+            flex-direction: column;
+            text-align: center;
+            gap: 12px;
+        }
+
+        .total-summary-label,
+        .total-summary-value {
+            width: 100%;
+        }
+
+        .btn-order-details {
+            padding: 6px 12px;
+            font-size: 11px;
+        }
+    }
+</style>
+
+<div class="container-fluid p-4">
+    <!-- Back Button -->
+    <a href="@Url.Action("Index", "CompanyDebt", new { area = "Admin" })" class="btn-back">
+        <i class="bi bi-arrow-left"></i>
+        Back to List
+    </a>
+
+    <!-- Header -->
+    <div class="debt-details-header">
+        <h2>
+            <i class="bi bi-building"></i>
+            @ViewData["CompanyName"] - Outstanding Orders
+        </h2>
+        <p>Detailed view of all unpaid orders from this company</p>
+    </div>
+
+    <!-- Company Info Card -->
+    @{
+        var orders = Model.ToList();
+        var firstOrder = orders.FirstOrDefault();
+        var companyId = ViewData["CompanyId"]?.ToString();
+    }
+
+    <div class="company-info-card">
+        <h3>
+            <i class="bi bi-info-circle"></i>
+            Company Information
+        </h3>
+        <div class="company-info-grid">
+            <div class="info-item">
+                <span class="info-label">Company Name</span>
+                <span class="info-value">@ViewData["CompanyName"]</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Total Unpaid Orders</span>
+                <span class="info-value">@orders.Count</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Total Outstanding Amount</span>
+                <span class="info-value amount">@orders.Sum(x => x.OrderTotal).ToString("N0") VND</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Orders Table -->
+    @if (orders.Count == 0)
+    {
+        <div class="orders-table-wrapper">
+            <div class="empty-state">
+                <div class="empty-state-icon">✅</div>
+                <div class="empty-state-title">No Outstanding Orders</div>
+                <p class="empty-state-text">This company has no unpaid orders. All accounts are settled!</p>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="orders-table-wrapper">
+            <div class="orders-table-header">
+                <h3>Outstanding Orders</h3>
+            </div>
+            <table class="orders-table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Order Date</th>
+                        <th>Customer Name</th>
+                        <th>Total Amount</th>
+                        <th>Payment Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var obj in orders)
+                    {
+                        var statusClass = obj.PaymentStatus?.ToLower().Replace(" ", "") switch
+                        {
+                            "paid" => "status-paid",
+                            "pending" => "status-pending",
+                            "unpaid" => "status-unpaid",
+                            _ => "status-pending"
+                        };
+
+                        <tr>
+                            <td>
+                                <span class="order-id">#@obj.Id</span>
+                            </td>
+                            <td>
+                                <span class="order-date">@obj.OrderDate.ToString("dd MMM yyyy")</span>
+                            </td>
+                            <td>@obj.Name</td>
+                            <td>
+                                <span class="order-total">@obj.OrderTotal.ToString("N0") VND</span>
+                            </td>
+                            <td>
+                                <span class="payment-badge @statusClass">
+                                    @obj.PaymentStatus
+                                </span>
+                            </td>
+                            <td>
+                                <a asp-controller="Order" asp-action="Details" asp-route-Id="@obj.Id"
+                                       class="btn-order-details">
+                                    <i class="bi bi-eye"></i> View Order
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <!-- Total Summary -->
+            <div class="total-summary">
+                <span class="total-summary-label">
+                    <i class="bi bi-calculator"></i> Total Outstanding Balance:
+                </span>
+                <span class="total-summary-value">@orders.Sum(x => x.OrderTotal).ToString("N0") VND</span>
+            </div>
+        </div>
+    }
+</div>

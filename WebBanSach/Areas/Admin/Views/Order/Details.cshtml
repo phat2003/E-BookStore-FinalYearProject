@@ -384,7 +384,7 @@
                             <h6 class="book-title">@detail.Product.Title</h6>
                             <div class="book-details">
                                 <span class="book-detail-item">
-                                    <i class="bi bi-tag"></i> Price: <strong>@detail.Price.ToString("0.##")đ</strong>
+                                    <i class="bi bi-tag"></i> Price: <strong>@detail.Price.ToString("#,##0")VND</strong>
                                 </span>
                                 <span class="book-detail-item">
                                     <i class="bi bi-bag"></i> Qty: <strong>@detail.Count</strong>
@@ -392,7 +392,7 @@
                             </div>
                         </div>
                         <div class="book-total">
-                            @((detail.Count * detail.Price).ToString("0.##"))đ
+                            @((detail.Count * detail.Price).ToString("#,##0"))VND
                         </div>
                     </li>
                 }
@@ -402,7 +402,7 @@
             <div class="order-summary-box">
                 <div class="summary-row">
                     <span><i class="bi bi-calculator"></i> Subtotal</span>
-                    <span>@Model.OrderDetail.Sum(x => x.Count * x.Price).ToString("0.##")đ</span>
+                    <span>@Model.OrderDetail.Sum(x => x.Count * x.Price).ToString("#,##0")VND</span>
                 </div>
                 <div class="summary-row">
                     <span>Total Items</span>

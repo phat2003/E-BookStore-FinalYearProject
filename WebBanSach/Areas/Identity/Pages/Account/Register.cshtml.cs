@@ -153,7 +153,8 @@ namespace WebBanSach.Areas.Identity.Pages.Account
                 //    }),
 
                 // 2. Sử dụng .Where để lọc
-                RoleList = _roleManager.Roles.Where(u => !adminExists && !employeeExists || u.Name != SD.Role_User_Admin && u.Name != SD.Role_User_Employee) // Nếu có admin rồi thì lọc bỏ role Admin
+                RoleList = _roleManager.Roles
+                .Where(u => u.Name != SD.Role_User_Employee && (!adminExists || u.Name != SD.Role_User_Admin))
                 .Select(i => new SelectListItem
                 {
                     Text = i.Name,

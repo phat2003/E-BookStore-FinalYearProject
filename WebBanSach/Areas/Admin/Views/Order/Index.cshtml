@@ -1,43 +1,363 @@
 ﻿@model IEnumerable<OrderHeader>
 
-<div class="container p-3">
-    <div class="row pt-4">
-        <div class="col-6">
-            <h2 class="text-primary">Order List 📦</h2>
+<style>
+    /* Admin Orders Page */
+    .admin-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 40px;
+        border-radius: 12px;
+        margin-bottom: 40px;
+        box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .admin-header-left {
+        flex: 1;
+        min-width: 250px;
+    }
+
+    .admin-header h2 {
+        font-size: 32px;
+        font-weight: 700;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .admin-header p {
+        margin: 12px 0 0 0;
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 15px;
+    }
+
+    .admin-header-actions {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+    }
+
+    .btn-action {
+        background: rgba(255, 255, 255, 0.2);
+        border: 2px solid rgba(255, 255, 255, 0.4);
+        color: white;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+    }
+
+        .btn-action:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: white;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+
+    /* Orders Table */
+    .admin-table-wrapper {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+    }
+
+    .admin-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .admin-table thead {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+            border-bottom: 2px solid #e0e6ed;
+        }
+
+            .admin-table thead th {
+                padding: 18px;
+                text-align: left;
+                font-weight: 700;
+                color: #2c3e50;
+                font-size: 14px;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+
+        .admin-table tbody tr {
+            border-bottom: 1px solid #e0e6ed;
+            transition: all 0.3s ease;
+        }
+
+            .admin-table tbody tr:hover {
+                background: #f8f9fa;
+            }
+
+        .admin-table tbody td {
+            padding: 16px 18px;
+            color: #2c3e50;
+            font-size: 14px;
+        }
+
+    /* Order ID */
+    .order-id {
+        font-weight: 600;
+        color: #667eea;
+    }
+
+    /* Status Badges */
+    .status-badge {
+        display: inline-block;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: capitalize;
+        transition: all 0.3s ease;
+    }
+
+    .status-pending {
+        background: #fff3cd;
+        color: #856404;
+        border: 1px solid #ffeaa7;
+    }
+
+    .status-approved {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+
+    .status-processing {
+        background: #fff3cd;
+        color: #856404;
+        border: 1px solid #ffeaa7;
+    }
+
+    .status-shipped {
+        background: #d1ecf1;
+        color: #0c5460;
+        border: 1px solid #bee5eb;
+    }
+
+    .status-cancelled {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+
+    .status-completed {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+
+    .status-paid {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+
+    .status-pending-payment {
+        background: #fff3cd;
+        color: #856404;
+        border: 1px solid #ffeaa7;
+    }
+
+    .status-unpaid {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+
+    /* Total Amount */
+    .total-amount {
+        font-weight: 700;
+        color: #764ba2;
+        font-size: 15px;
+    }
+
+    /* Action Buttons */
+    .btn-details {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+        .btn-details:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.3);
+            color: white;
+            text-decoration: none;
+        }
+
+    /* Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+    .empty-state-icon {
+        font-size: 64px;
+        margin-bottom: 20px;
+    }
+
+    .empty-state-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 12px;
+    }
+
+    .empty-state-text {
+        color: #7f8c8d;
+        font-size: 15px;
+        margin-bottom: 24px;
+    }
+
+    /* Responsive */
+    .media (max-width: 768px) {
+        .admin-header {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 24px;
+        }
+
+            .admin-header h2 {
+                font-size: 24px;
+            }
+
+        .admin-header-actions {
+            width: 100%;
+            justify-content: flex-start;
+        }
+
+        .btn-action {
+            flex: 1;
+            justify-content: center;
+        }
+
+        .admin-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .admin-table thead th,
+        .admin-table tbody td {
+            padding: 12px;
+            font-size: 12px;
+        }
+
+        .status-badge {
+            font-size: 11px;
+            padding: 6px 12px;
+        }
+
+        .btn-details {
+            padding: 6px 12px;
+            font-size: 11px;
+        }
+    }
+</style>
+
+<div class="container-fluid p-4">
+    <!-- Header -->
+    <div class="admin-header">
+        <div class="admin-header-left">
+            <h2>
+                <i class="bi bi-box2-heart"></i>
+                Order Management
+            </h2>
+            <p>View and manage all customer orders</p>
+        </div>
+        <div class="admin-header-actions">
+            <a asp-controller="CompanyDebt" asp-action="Index" class="btn-action">
+                <i class="bi bi-cash-coin"></i>
+                Manage Outstanding Balance
+            </a>
         </div>
     </div>
 
-    <br /><br />
-
-    <table class="table table-bordered table-striped" style="width:100%">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Customer Name</th>
-                <th>Phone Number</th>
-                <th>Order Status</th>
-                <th>Payment Status</th>
-                <th>Total Amount</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var obj in Model)
-            {
-                <tr>
-                    <td>@obj.Id</td>
-                    <td>@obj.Name</td>
-                    <td>@obj.PhoneNumber</td>
-                    <td>@obj.OrderStatus</td>
-                    <td>@obj.PaymentStatus</td>
-                    <td>@obj.OrderTotal.ToString("#,##0")VND</td>
-                    <td>
-                        <a asp-action="Details" asp-route-id="@obj.Id" class="btn btn-primary">
-                            <i class="bi bi-pencil-square"></i> Details
-                        </a>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+    <!-- Orders Table -->
+    @{
+        var orderList = Model.ToList();
+        if (orderList.Count == 0)
+        {
+            <div class="admin-table-wrapper">
+                <div class="empty-state">
+                    <div class="empty-state-icon">📦</div>
+                    <div class="empty-state-title">No Orders Found</div>
+                    <p class="empty-state-text">There are currently no orders in the system.</p>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="admin-table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer Name</th>
+                            <th>Phone Number</th>
+                            <th>Order Status</th>
+                            <th>Payment Status</th>
+                            <th>Total Amount</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var obj in orderList)
+                        {
+                            <tr>
+                                <td>
+                                    <span class="order-id">#@obj.Id</span>
+                                </td>
+                                <td>@obj.Name</td>
+                                <td>@obj.PhoneNumber</td>
+                                <td>
+                                    <span class="status-badge status-@obj.OrderStatus.ToLower()">
+                                        @obj.OrderStatus
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="status-badge status-@obj.PaymentStatus.ToLower().Replace(" ", "-")">
+                                        @obj.PaymentStatus
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="total-amount">@obj.OrderTotal.ToString("#,##0") VND</span>
+                                </td>
+                                <td>
+                                    <a asp-action="Details" asp-route-id="@obj.Id" class="btn-details">
+                                        <i class="bi bi-eye"></i> View Details
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    }
 </div>

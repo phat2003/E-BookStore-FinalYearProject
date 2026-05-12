@@ -11,6 +11,9 @@
         <form id="registerForm" class="row" asp-route-returnUrl="@Model.ReturnUrl" method="post">
             <h2>Create a new account.</h2>
             <hr />
+            <p class="col-12 mb-3">
+                Please review our <a asp-area="Customer" asp-controller="Home" asp-action="Privacy">Privacy Policy</a> to understand the functions of different user roles before registering your account.
+            </p>
             <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
             <div class="form-floating py-2 col-12">
                 <input asp-for="Input.Email" class="form-control" aria-required="true" placeholder="name@example.com" />
