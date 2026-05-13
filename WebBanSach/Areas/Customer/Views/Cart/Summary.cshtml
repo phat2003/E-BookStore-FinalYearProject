@@ -1,4 +1,7 @@
-﻿@model BanSach.Models.ViewModel.ShoppingCartVM
+﻿@using BanSach.Utility
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@model BanSach.Models.ViewModel.ShoppingCartVM
 
 <style>
     /* Page Layout */
@@ -419,9 +422,18 @@
                             </span>
                         </span>
                     </div>
-                    <button type="submit" value="Place Order" class="btn-place-order">
+                    <button asp-action="Summary" type="submit" value="Place Order" class="btn-place-order">
                         <i class="bi bi-check-circle"></i> Place Order
                     </button>
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        @if (User.Identity.IsAuthenticated && User.IsInRole(SD.Role_User_Comp))
+                        {
+                            <button asp-action="CompanySummary" type="submit" value="Place Order" class="btn-place-order">
+                                <i class="bi bi-check-circle"></i> Delayed Payment
+                            </button>
+                        }
+                    }
                 </div>
             </div>
         </form>
